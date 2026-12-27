@@ -1,25 +1,17 @@
-# Portofolio Machine Learning Forecasting Stock Price Prediction
+# Forecasting BBRI monthly prices
 
+[View notebook](Source%20Code%20-Stock%20Prices%20Prediction.ipynb) · [Presentation (PDF)](presentation.pdf) · [Portfolio](https://github.com/frzkstudio/portofolio)
 
-![Stock Market](https://img.shields.io/badge/Stock%20Market-Predictions-brightgreen.svg)
+How much can the previous month's average closing price tell us about the next month? This Python notebook uses linear regression to explore that question for BBRI.JK.
 
-This is a project to develop a machine learning model capable of predicting stock prices with high accuracy and optimize an investment portfolio based on these predictions. The project aims to provide a better understanding of how machine learning can be used in a financial context.
+## From daily prices to a forecast
 
-## About the Project
+1. Fetch daily closing prices through `yfinance` for January 2019 through December 2022.
+2. Average the closing prices within each month. Pair each monthly average with the previous month's value.
+3. Fit a linear regression and compare predictions with observed prices using mean absolute error and root mean squared error.
 
-### Objectives
-- Develop a machine learning model capable of predicting stock prices with high accuracy.
-- Use stock price predictions to optimize an investment portfolio with the goal of achieving maximum investment returns.
+## Reading the evaluation
 
-### Key Features
-- Data collection of historical stock price data from various sources.
-- Data preprocessing and market trend analysis.
-- Development and tuning of machine learning models.
-- Optimization of investment portfolios based on stock price predictions.
+The original training slice excludes the final 10 rows, while the evaluation slice includes the final 12. That puts two months in both sets. For an independent evaluation, reserve the same final 12 rows before fitting and recalculate both errors.
 
-## Project Structure
-
-1. [Notebooks](https://github.com/frzkstudio/ML_Forecasting_Predict_Stock_Prices/blob/main/Source%20Code%20-Stock%20Prices%20Prediction.ipynb): This folder contains Jupyter notebooks used for data analysis, data preprocessing, model training, and evaluation.
-
-2. [Presentation](presentation.pdf): This folder contains the PowerPoint presentation summarizing the project's goals, methodologies, and results.
-
+The notebook retrieves data at runtime.
